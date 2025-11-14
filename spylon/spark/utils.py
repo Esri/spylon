@@ -36,8 +36,12 @@ from pyspark import SparkContext
 from pyspark.sql import Column, SQLContext
 # noinspection PyUnresolvedReferences
 from pyspark.sql.functions import col as _make_col
-# noinspection PyUnresolvedReferences
-from pyspark.sql.column import _to_seq, _to_list, _to_java_column
+try:
+    # Spark 3.x and prior
+    from pyspark.sql.column import _to_seq, _to_list, _to_java_column
+except:
+    # Spark 4.x
+    from pyspark.sql.classic.column import _to_seq, _to_list, _to_java_column
 
 class SparkJVMHelpers(JVMHelpers):
     """Utilities for easier interoperability with pyspark and scala.
